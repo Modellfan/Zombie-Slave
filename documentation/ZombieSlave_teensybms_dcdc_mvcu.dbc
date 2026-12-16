@@ -142,7 +142,7 @@ BO_ 1082 mVCU_HeaterControl: 8 mVCU
 
 CM_ BO_ 528 "RX by ZombieSlave TeslaDCDC::DecodeCAN(), registered as 0x210. Status timeout is 1000 ms in firmware.";
 CM_ BO_ 984 "TX by ZombieSlave TeslaDCDC::Task100Ms() every 500 ms. Voltage command is raw=(setpoint_V-9)*146, clamped to 9..16 V.";
-CM_ BO_ 1050 "RX by TeensyBMS::parseMsg1(), registered as 0x41A. Byte 7 is STM32 CRC low byte over bytes 0..6.";
+CM_ BO_ 1050 "RX by TeensyBMS::parseMsg1(), registered as 0x41A. Pack voltage source is IVT-S U1 (#122); last accepted value retained with DTC bit 6 when invalid. Byte 7 is STM32 CRC low byte over bytes 0..6.";
 CM_ BO_ 1051 "RX by TeensyBMS::parseMsg2(), registered as 0x41B. Byte 7 is STM32 CRC low byte over bytes 0..6.";
 CM_ BO_ 1052 "RX by TeensyBMS::parseMsg3(), registered as 0x41C. Byte 5 is BMS DTC flags in current firmware.";
 CM_ BO_ 1053 "RX by TeensyBMS::parseMsg4(), registered as 0x41D. BalancingActive is derived from BalancingStatus == 1.";
@@ -180,7 +180,7 @@ VAL_ 528 DCDC_VoltageRegFault 0 "No" 1 "Yes" ;
 VAL_ 528 DCDC_CalibrationFactorFault 0 "No" 1 "Yes" ;
 VAL_ 984 DCDC_OutputEnable 0 "Disabled" 1 "Enabled" ;
 VAL_ 1052 BMS_ContactorState 0 "INIT" 1 "OPEN" 2 "CLOSING_PRECHARGE" 3 "CLOSING_POSITIVE" 4 "CLOSED" 5 "OPENING_POSITIVE" 6 "OPENING_PRECHARGE" 7 "FAULT" ;
-VAL_ 1052 BMS_DtcFlags 0 "NONE" 1 "DTC_BMS_CAN_SEND_ERROR" 2 "DTC_BMS_CAN_INIT_ERROR" 4 "DTC_BMS_PACK_FAULT" 8 "DTC_BMS_CONTACTOR_FAULT" 16 "DTC_BMS_SHUNT_FAULT" 32 "RESERVED_BIT5" 64 "RESERVED_BIT6" 128 "RESERVED_BIT7" ;
+VAL_ 1052 BMS_DtcFlags 0 "NONE" 1 "DTC_BMS_CAN_SEND_ERROR" 2 "DTC_BMS_CAN_INIT_ERROR" 4 "DTC_BMS_PACK_FAULT" 8 "DTC_BMS_CONTACTOR_FAULT" 16 "DTC_BMS_SHUNT_FAULT" 32 "DTC_BMS_PACK_VOLTAGE_MISMATCH" 64 "DTC_BMS_PACK_VOLTAGE_INVALID" 128 "RESERVED_BIT7" ;
 VAL_ 1055 BMS_CM_State 0 "INIT" 1 "OPEN" 2 "CLOSING_PRECHARGE" 3 "CLOSING_POSITIVE" 4 "CLOSED" 5 "OPENING_POSITIVE" 6 "OPENING_PRECHARGE" 7 "FAULT" ;
 VAL_ 1055 BMS_PrechargeStrategy 0 "TIMED_DELAY" 1 "VOLTAGE_MATCH" ;
 VAL_ 1055 BMS_PositiveState 0 "INIT" 1 "OPEN" 2 "CLOSING" 3 "CLOSED" 4 "OPENING" 5 "FAULT" ;
