@@ -98,6 +98,21 @@ BO_ 1054 TeensyBMS_Hmi: 8 TeensyBMS
  SG_ BMS_HmiCounter : 48|4@1+ (1,0) [0|15] "" ZombieSlave
  SG_ BMS_HmiCrc : 56|8@1+ (1,0) [0|255] "" ZombieSlave
 
+BO_ 1055 BMS_CONTACTOR_TELEMETRY: 8 TeensyBMS
+ SG_ BMS_CM_State : 0|8@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ BMS_CM_Dtc : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BMS_PrechargeStrategy : 16|8@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ BMS_PositiveState : 24|8@1+ (1,0) [0|5] "" Vector__XXX
+ SG_ BMS_PositiveDtc : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BMS_PrechargeState : 40|8@1+ (1,0) [0|5] "" Vector__XXX
+ SG_ BMS_PrechargeDtc : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BMS_NegativeClosed : 56|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ BMS_ContactorSupplyAvailable : 57|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ BMS_PositiveFeedback : 58|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ BMS_PrechargeFeedback : 59|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ BMS_PositiveCanOpen : 60|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ BMS_ContactorReserved : 61|3@1+ (1,0) [0|0] "" Vector__XXX
+
 BO_ 1079 ZombieSlave_VcuStatus: 8 ZombieSlave
  SG_ LVDU_VehicleState : 0|8@1+ (1,0) [0|255] "" TeensyBMS
  SG_ LVDU_ForceVcusShutdown : 8|8@1+ (1,0) [0|1] "" TeensyBMS
@@ -132,6 +147,7 @@ CM_ BO_ 1051 "RX by TeensyBMS::parseMsg2(), registered as 0x41B. Byte 7 is STM32
 CM_ BO_ 1052 "RX by TeensyBMS::parseMsg3(), registered as 0x41C. Byte 5 is BMS DTC flags in current firmware.";
 CM_ BO_ 1053 "RX by TeensyBMS::parseMsg4(), registered as 0x41D. BalancingActive is derived from BalancingStatus == 1.";
 CM_ BO_ 1054 "RX by TeensyBMS::parseMsg5(), registered as 0x41E. AverageEnergyPerHour is signed little-endian int16 scaled by 0.01 kW.";
+CM_ BO_ 1055 "Supplementary diagnostic telemetry on 0x41F, DLC 8, 100 ms; replaces conflicting 0x601 (TeensyVCU #124). No counter or CRC. Not consumed by the current ZombieSlave BMS parser; SDO stays on 0x601.";
 CM_ BO_ 1079 "TX by ZombieSlave TeensyBMS::Task100Ms() every 100 ms. Byte 7 is STM32 CRC low byte over bytes 0..6.";
 CM_ BO_ 1080 "TX by ZombieSlave mVCUIntegration::Task100Ms() every 100 ms. Actual power is DC charge power plus charger loss power, clipped at zero.";
 CM_ BO_ 1081 "TX by ZombieSlave mVCUIntegration::Task100Ms() every 100 ms. Byte 7 is STM32 CRC low byte over bytes 0..6.";
@@ -145,6 +161,7 @@ CM_ SG_ 1080 mVCU_MaxChargePower "Source: mlb_chr_HVLM_MaxLadeLeistung.";
 BA_DEF_ BO_ "GenMsgCycleTime" INT 0 100000;
 BA_DEF_DEF_ "GenMsgCycleTime" 0;
 BA_ "GenMsgCycleTime" BO_ 984 500;
+BA_ "GenMsgCycleTime" BO_ 1055 100;
 BA_ "GenMsgCycleTime" BO_ 1079 100;
 BA_ "GenMsgCycleTime" BO_ 1080 100;
 BA_ "GenMsgCycleTime" BO_ 1081 100;
@@ -164,6 +181,10 @@ VAL_ 528 DCDC_CalibrationFactorFault 0 "No" 1 "Yes" ;
 VAL_ 984 DCDC_OutputEnable 0 "Disabled" 1 "Enabled" ;
 VAL_ 1052 BMS_ContactorState 0 "INIT" 1 "OPEN" 2 "CLOSING_PRECHARGE" 3 "CLOSING_POSITIVE" 4 "CLOSED" 5 "OPENING_POSITIVE" 6 "OPENING_PRECHARGE" 7 "FAULT" ;
 VAL_ 1052 BMS_DtcFlags 0 "NONE" 1 "DTC_BMS_CAN_SEND_ERROR" 2 "DTC_BMS_CAN_INIT_ERROR" 4 "DTC_BMS_PACK_FAULT" 8 "DTC_BMS_CONTACTOR_FAULT" 16 "DTC_BMS_SHUNT_FAULT" 32 "RESERVED_BIT5" 64 "RESERVED_BIT6" 128 "RESERVED_BIT7" ;
+VAL_ 1055 BMS_CM_State 0 "INIT" 1 "OPEN" 2 "CLOSING_PRECHARGE" 3 "CLOSING_POSITIVE" 4 "CLOSED" 5 "OPENING_POSITIVE" 6 "OPENING_PRECHARGE" 7 "FAULT" ;
+VAL_ 1055 BMS_PrechargeStrategy 0 "TIMED_DELAY" 1 "VOLTAGE_MATCH" ;
+VAL_ 1055 BMS_PositiveState 0 "INIT" 1 "OPEN" 2 "CLOSING" 3 "CLOSED" 4 "OPENING" 5 "FAULT" ;
+VAL_ 1055 BMS_PrechargeState 0 "INIT" 1 "OPEN" 2 "CLOSING" 3 "CLOSED" 4 "OPENING" 5 "FAULT" ;
 VAL_ 1053 BMS_BalancingStatus 0 "idle" 1 "balancing" 2 "finished" ;
 VAL_ 1053 BMS_State 0 "INIT" 1 "OPERATING" 2 "FAULT" ;
 VAL_ 1079 LVDU_VehicleState 0 "SLEEP" 1 "STANDBY" 2 "HV_CONNECTING" 3 "HV_DISCONNECTING" 4 "READY" 5 "CONDITIONING" 6 "DRIVE" 7 "CHARGE" 8 "ERROR" 9 "LIMP_HOME" 10 "FORCE_VCU_SHUTDOWN" ;

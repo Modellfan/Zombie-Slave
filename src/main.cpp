@@ -84,6 +84,9 @@ static void SetCanFilters()
    mlbCharger.SetCanInterface(charger_can);
    mvcuIntegration.SetCanInterface(charger_can);
 
+   // Keep node-1 SDO on 0x601. BMS supplementary contactor telemetry now uses
+   // 0x41F (TeensyVCU #124); TeensyBMS currently parses only 0x41A..0x41E,
+   // so it does not need an additional telemetry filter here.
    canInterface[0]->RegisterUserMessage(0x601); // CanSDO
    canInterface[1]->RegisterUserMessage(0x601); // CanSDO
 }
