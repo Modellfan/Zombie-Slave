@@ -113,6 +113,12 @@ BO_ 1055 BMS_CONTACTOR_TELEMETRY: 8 TeensyBMS
  SG_ BMS_PositiveCanOpen : 60|1@1+ (1,0) [0|1] "" Vector__XXX
  SG_ BMS_ContactorReserved : 61|3@1+ (1,0) [0|0] "" Vector__XXX
 
+BO_ 1056 TeensyBMS_EnergyCounters: 8 TeensyBMS
+ SG_ BMS_EnergyDischarged : 0|24@1+ (0.01,0) [0|167772.15] "kWh" mVCU
+ SG_ BMS_EnergyCharged : 24|24@1+ (0.01,0) [0|167772.15] "kWh" mVCU
+ SG_ BMS_EnergyCounter : 48|4@1+ (1,0) [0|15] "" mVCU
+ SG_ BMS_EnergyCrc : 56|8@1+ (1,0) [0|255] "" mVCU
+
 BO_ 1079 ZombieSlave_VcuStatus: 8 ZombieSlave
  SG_ LVDU_VehicleState : 0|8@1+ (1,0) [0|255] "" TeensyBMS
  SG_ LVDU_ForceVcusShutdown : 8|8@1+ (1,0) [0|1] "" TeensyBMS
@@ -148,6 +154,7 @@ CM_ BO_ 1052 "RX by TeensyBMS::parseMsg3(), registered as 0x41C. Byte 5 is BMS D
 CM_ BO_ 1053 "RX by TeensyBMS::parseMsg4(), registered as 0x41D. BalancingActive is derived from BalancingStatus == 1.";
 CM_ BO_ 1054 "RX by TeensyBMS::parseMsg5(), registered as 0x41E. AverageEnergyPerHour is signed little-endian int16 scaled by 0.01 kW.";
 CM_ BO_ 1055 "Supplementary diagnostic telemetry on 0x41F, DLC 8, 100 ms; replaces conflicting 0x601 (TeensyVCU #124). No counter or CRC. Not consumed by the current ZombieSlave BMS parser; SDO stays on 0x601.";
+CM_ BO_ 1056 "Energy at the shunt since BMS start from the IVT-S Wh counter, split by the power frames (TeensyVCU #123, BMS-DEC-015), 1 Hz. Not stored: both counters start at 0 after a BMS restart; the receiver detects the restart by a decreasing counter and keeps the trip sums itself. Truncated to 0.01 kWh, wraps modulo 2^24.";
 CM_ BO_ 1079 "TX by ZombieSlave TeensyBMS::Task100Ms() every 100 ms. Byte 7 is STM32 CRC low byte over bytes 0..6.";
 CM_ BO_ 1080 "TX by ZombieSlave mVCUIntegration::Task100Ms() every 100 ms. Actual power is DC charge power plus charger loss power, clipped at zero.";
 CM_ BO_ 1081 "TX by ZombieSlave mVCUIntegration::Task100Ms() every 100 ms. Byte 7 is STM32 CRC low byte over bytes 0..6.";
@@ -162,6 +169,7 @@ BA_DEF_ BO_ "GenMsgCycleTime" INT 0 100000;
 BA_DEF_DEF_ "GenMsgCycleTime" 0;
 BA_ "GenMsgCycleTime" BO_ 984 500;
 BA_ "GenMsgCycleTime" BO_ 1055 100;
+BA_ "GenMsgCycleTime" BO_ 1056 1000;
 BA_ "GenMsgCycleTime" BO_ 1079 100;
 BA_ "GenMsgCycleTime" BO_ 1080 100;
 BA_ "GenMsgCycleTime" BO_ 1081 100;
