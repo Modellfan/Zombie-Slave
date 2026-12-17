@@ -258,7 +258,7 @@
 #define LG_ABSCHALTSTUFE "0=keine_Einschraenkung, 1=Funktionseinschraenkung"
 
 #define BMS_STATE "0=INIT, 1=OPERATING, 2=FAULT"
-#define BMS_BALANCING_STATUS "0=idle, 1=balancing, 2=finished"
+#define BMS_BALANCING_STATUS "0=NotEvaluated, 1=Balancing, 2=Finished, 3=Blocked, 4=Pending, 5=Inhibited"
 #define EPS_STATE "0=OFF, 1=ON, 2=SPOOLUP 3=FAULT"
 #define BMS_DTC_FLAGS \
     "0=NONE,1=DTC_BMS_CAN_SEND_ERROR,2=DTC_BMS_CAN_INIT_ERROR,4=DTC_BMS_PACK_FAULT," \
