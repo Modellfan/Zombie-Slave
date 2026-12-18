@@ -160,14 +160,16 @@ BO_ 1082 mVCU_HeaterControl: 8 mVCU
 CM_ BO_ 528 "RX by ZombieSlave TeslaDCDC::DecodeCAN(), registered as 0x210. Status timeout is 1000 ms in firmware.";
 CM_ BO_ 984 "TX by ZombieSlave TeslaDCDC::Task100Ms() every 500 ms. Voltage command is raw=(setpoint_V-9)*146, clamped to 9..16 V.";
 CM_ BO_ 1050 "RX by TeensyBMS::parseMsg1(), registered as 0x41A. Pack voltage source is IVT-S U1 (#122); last accepted value retained with DTC bit 6 when invalid. Byte 7 is STM32 CRC low byte over bytes 0..6.";
+CM_ SG_ 1050 BMS_PackCurrent "Charge positive, discharge negative (SAE J1939 SPN 5920, TeensyVCU BMS-DEC-020).";
 CM_ BO_ 1051 "RX by TeensyBMS::parseMsg2(), registered as 0x41B. Byte 7 is STM32 CRC low byte over bytes 0..6.";
+CM_ SG_ 1051 BMS_PackPower "Charge positive, discharge negative (BMS-DEC-020).";
 CM_ BO_ 1052 "RX by TeensyBMS::parseMsg3(), registered as 0x41C. Byte 5 is BMS DTC flags in current firmware; byte 6 bits 4-6 are cell warnings (BMS-DEC-018).";
 CM_ SG_ 1052 BMS_WarnCellOvervoltage "Highest cell > 4.15 V for 1 s; charge limit 0 A. Clears when the condition is gone.";
 CM_ SG_ 1052 BMS_WarnCellUndervoltage "Lowest cell < 2.70 V for 1 s; discharge limit at the 50 A floor. Never a fault.";
 CM_ SG_ 1052 BMS_WarnCellOvertemp "Hottest sensor > 60 degC for 1 s; charge 0 A, discharge 50 A floor.";
 CM_ SG_ 1052 BMS_ContactorState "Contactor manager sequence state, not the contact positions: CLOSING_POSITIVE includes the precharge wait; stays CLOSED after a fault while closed (BMS-DEC-013). Contact feedback is in 0x41F.";
 CM_ BO_ 1053 "RX by TeensyBMS::parseMsg4(), registered as 0x41D. BalancingActive is derived from BalancingStatus == 1.";
-CM_ BO_ 1054 "RX by TeensyBMS::parseMsg5(), registered as 0x41E. AverageEnergyPerHour is signed little-endian int16 scaled by 0.01 kW.";
+CM_ BO_ 1054 "RX by TeensyBMS::parseMsg5(), registered as 0x41E. AverageEnergyPerHour is signed little-endian int16 scaled by 0.01 kW, charge positive, discharge negative; RemainingTime is time to full while charging, time to empty while discharging (BMS-DEC-020). Sent every 100 ms like 0x41D.";
 CM_ BO_ 1055 "Supplementary diagnostic telemetry on 0x41F, DLC 8, 100 ms; replaces conflicting 0x601 (TeensyVCU #124). No counter or CRC. Not consumed by the current ZombieSlave BMS parser; SDO stays on 0x601.";
 CM_ BO_ 1056 "Energy at the shunt since BMS start from the IVT-S Wh counter, split by the power frames (TeensyVCU #123, BMS-DEC-015), 1 Hz. Not stored: both counters start at 0 after a BMS restart; the receiver detects the restart by a decreasing counter and keeps the trip sums itself. Truncated to 0.01 kWh, wraps modulo 2^24.";
 CM_ BO_ 1057 "Firmware version (src/version.h) and git commit of the TeensyVCU BMS (TeensyVCU #125, BMS-DEC-016), 1 Hz, no counter/CRC. GitHash = first 8 hex digits, big endian.";
